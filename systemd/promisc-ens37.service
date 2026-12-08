@@ -1,0 +1,11 @@
+﻿[Unit]
+Description=Promiscuous mode on capture interface
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ip link set ens37 promisc on
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

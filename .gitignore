@@ -1,0 +1,9 @@
+﻿# Secrets : ne jamais versionner
+*.pwd
+*.secret
+*password*
+*passwd*
+*.key
+*.pem
+secrets/
+mots-de-passe*.txt
