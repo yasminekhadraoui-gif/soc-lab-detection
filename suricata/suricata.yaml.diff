@@ -1,0 +1,28 @@
+--- /etc/suricata/suricata.yaml.orig	2026-12-08 21:04:19.333720010 +0100
++++ /etc/suricata/suricata.yaml	2026-12-08 21:18:53.137761180 +0100
+@@ -15,7 +15,7 @@
+ vars:
+   # more specific is better for alert accuracy and performance
+   address-groups:
+-    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
++    HOME_NET: "[192.168.10.0/24,192.168.20.0/24]"
+     #HOME_NET: "[192.168.0.0/16]"
+     #HOME_NET: "[10.0.0.0/8]"
+     #HOME_NET: "[172.16.0.0/12]"
+@@ -659,7 +659,7 @@
+ 
+ # Linux high speed capture support
+ af-packet:
+-  - interface: eth0
++  - interface: ens37
+     # Number of receive threads. "auto" uses the number of cores
+     #threads: auto
+     # Default clusterid. AF_PACKET will load balance packets based on flow.
+@@ -2340,6 +2340,7 @@
+ 
+ rule-files:
+   - suricata.rules
++  - local.rules
+ 
+ ##
+ ## Auxiliary configuration files.
