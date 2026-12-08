@@ -1,0 +1,8 @@
+--- /opt/zeek/share/zeek/site/local.zeek.orig	2026-12-08 21:50:43.706587129 +0100
++++ /opt/zeek/share/zeek/site/local.zeek	2026-12-08 21:54:18.900741009 +0100
+@@ -113,3 +113,5 @@
+ 
+ # Uncomment this to source zkg's package state
+ # @load packages
++@load policy/tuning/json-logs
++@load ./soc-scan
