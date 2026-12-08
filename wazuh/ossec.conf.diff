@@ -1,0 +1,14 @@
+--- /var/ossec/etc/ossec.conf.orig	2026-12-08 22:45:34.282395747 +0100
++++ /var/ossec/etc/ossec.conf	2026-12-08 22:46:18.529191046 +0100
+@@ -106,8 +106,10 @@
+     <scan_on_start>yes</scan_on_start>
+ 
+     <!-- Directories to check  (perform all possible verifications) -->
+-    <directories>/etc,/usr/bin,/usr/sbin</directories>
++    <directories realtime="yes">/etc</directories>
++    <directories>/usr/bin,/usr/sbin</directories>
+     <directories>/bin,/sbin,/boot</directories>
++    <directories realtime="yes" check_all="yes" report_changes="yes">/var/www</directories>
+ 
+     <!-- Files/directories to ignore -->
+     <ignore>/etc/mtab</ignore>

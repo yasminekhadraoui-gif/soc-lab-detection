@@ -1,0 +1,29 @@
+--- /var/ossec/etc/rules/local_rules.xml.orig	2026-12-08 22:50:20.148733602 +0100
++++ /var/ossec/etc/rules/local_rules.xml	2026-12-08 22:51:15.983907707 +0100
+@@ -17,3 +17,26 @@
+   </rule>
+ 
+ </group>
++
++<group name="local,soc,">
++
++  <rule id="100100" level="10">
++    <if_sid>550,554</if_sid>
++    <field name="file">^/var/www</field>
++    <description>SOC: fichier ajoute ou modifie dans /var/www (possible webshell ou defiguration)</description>
++    <mitre>
++      <id>T1505.003</id>
++    </mitre>
++    <group>syscheck,web,</group>
++  </rule>
++
++  <rule id="100101" level="12">
++    <if_sid>5902</if_sid>
++    <description>SOC: nouveau compte utilisateur cree sur l'hote</description>
++    <mitre>
++      <id>T1136.001</id>
++    </mitre>
++    <group>account_changed,</group>
++  </rule>
++
++</group>
