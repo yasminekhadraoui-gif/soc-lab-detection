@@ -1,0 +1,699 @@
+{
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "adcznlc",
+    "namespace": "default",
+    "uid": "186b17c9-9366-4652-a82e-9d04ae62686d",
+    "resourceVersion": "1796941335660012",
+    "generation": 7,
+    "creationTimestamp": "2026-12-10T22:10:49Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "944186244268032"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "user:fg6vmcs2gzrwge",
+      "grafana.app/saved-from-ui": "Grafana v13.4.0 (e360c799ed)",
+      "grafana.app/updatedBy": "user:fg6vmcs2gzrwge",
+      "grafana.app/updatedTimestamp": "2026-12-10T22:22:15Z"
+    }
+  },
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Événements Wazuh par niveau",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg6vo83716y9sf"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "niveau",
+                            "text": "Niveau",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "count",
+                            "text": "Événements",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://192.168.20.30:8089/services/search/jobs",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=hids_wazuh | stats count by rule.level | rename rule.level as niveau | sort 0 num(niveau)"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "method": "POST"
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "barchart",
+            "version": "13.4.0",
+            "spec": {
+              "options": {
+                "barRadius": 0,
+                "barWidth": 0.97,
+                "fullHighlight": false,
+                "groupWidth": 0.7,
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "orientation": "auto",
+                "showValue": "auto",
+                "stacking": "none",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                },
+                "xField": "Niveau",
+                "xTickLabelRotation": 0,
+                "xTickLabelSpacing": 0
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic",
+                    "fixedColor": "#73BF69"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "fillOpacity": 80,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "lineWidth": 1,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Top règles Wazuh",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg6vo83716y9sf"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "id",
+                            "text": "Règle",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "description",
+                            "text": "Description",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "count",
+                            "text": "Événements",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://192.168.20.30:8089/services/search/jobs",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=hids_wazuh | stats count by rule.id rule.description | rename rule.id as id, rule.description as description | sort -count | head 15"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "method": "POST"
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.4.0",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "showRowNumbers": false,
+                "zebraStriping": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Intégrité des fichiers",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg6vo83716y9sf"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "_time",
+                            "text": "Heure",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "agent",
+                            "text": "Agent",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "fichier",
+                            "text": "Fichier",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "description",
+                            "text": "Description",
+                            "type": "string"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://192.168.20.30:8089/services/search/jobs",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=hids_wazuh rule.id IN (550,553,554,100100) | sort -_time | table _time agent.name syscheck.path rule.description | rename agent.name as agent, syscheck.path as fichier, rule.description as description"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "method": "POST"
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.4.0",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "showRowNumbers": false,
+                "zebraStriping": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Échecs d'authentification par IP",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "yesoreyeram-infinity-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "eg6vo83716y9sf"
+                      },
+                      "spec": {
+                        "columns": [
+                          {
+                            "selector": "ip",
+                            "text": "IP source",
+                            "type": "string"
+                          },
+                          {
+                            "selector": "count",
+                            "text": "Échecs",
+                            "type": "number"
+                          }
+                        ],
+                        "filters": [],
+                        "format": "table",
+                        "global_query_id": "",
+                        "parser": "backend",
+                        "root_selector": "results",
+                        "source": "url",
+                        "type": "json",
+                        "url": "https://192.168.20.30:8089/services/search/jobs",
+                        "url_options": {
+                          "body_content_type": "text/plain",
+                          "body_form": [
+                            {
+                              "key": "search",
+                              "value": "search index=hids_wazuh rule.groups{}=authentication_failed | fillnull value=\"inconnue\" data.srcip | stats count by data.srcip | rename data.srcip as ip"
+                            },
+                            {
+                              "key": "exec_mode",
+                              "value": "oneshot"
+                            },
+                            {
+                              "key": "output_mode",
+                              "value": "json"
+                            },
+                            {
+                              "key": "earliest_time",
+                              "value": "${__from:date:seconds}"
+                            },
+                            {
+                              "key": "latest_time",
+                              "value": "${__to:date:seconds}"
+                            },
+                            {
+                              "key": "count",
+                              "value": "0"
+                            }
+                          ],
+                          "body_type": "x-www-form-urlencoded",
+                          "data": "",
+                          "method": "POST"
+                        }
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.4.0",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true,
+                "showRowNumbers": false,
+                "zebraStriping": false
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "AutoGridLayout",
+      "spec": {
+        "maxColumnCount": 3,
+        "columnWidthMode": "standard",
+        "rowHeightMode": "standard",
+        "items": [
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-3"
+              }
+            }
+          },
+          {
+            "kind": "AutoGridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-4"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-7d",
+      "to": "now",
+      "autoRefresh": "",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "SOC - HIDS",
+    "variables": [],
+    "preferences": {
+      "layout": {
+        "kind": "AutoGridLayout",
+        "spec": {
+          "maxColumnCount": 3,
+          "columnWidthMode": "standard",
+          "rowHeightMode": "standard",
+          "items": []
+        }
+      }
+    }
+  }
+}
