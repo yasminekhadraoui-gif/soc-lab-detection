@@ -106,7 +106,6 @@ docs/       documentation complémentaire
 
 
 
-\_À ajouter : un export du tableau de bord Grafana « Vue d'ensemble », et une capture d'une recherche Splunk montrant une alerte de corrélation déclenchée.\_
 
 
 
