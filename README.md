@@ -128,11 +128,13 @@ Alertes Suricata par sévérité, total des alertes, alertes Wazuh de niveau 7 o
 
 ### Scénarios d'attaque
 
-[Décris ici les captures 05 à 07, par exemple : scan Nmap, force brute Hydra, injection SQL.]
+Alertes visibles dans Splunk après les scénarios de test.
 
-![[Légende 05]](docs/captures/05-xxx.png)
-![[Légende 06]](docs/captures/06-xxx.png)
-![[Légende 07]](docs/captures/07-xxx.png)
+![Scénario 1 : scan réseau détecté par Suricata et Zeek](docs/captures/05-scenario-a.png)
+
+![Scénario 2 : force brute SSH détectée par Wazuh](docs/captures/06-scenario-b.png)
+
+![Scénario 3 : attaque web détectée par Suricata](docs/captures/07-scenario-c.png)
 
 
 \## Contexte
