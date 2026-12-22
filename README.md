@@ -106,7 +106,33 @@ docs/       documentation complémentaire
 
 
 
+<<<<<<< HEAD
+=======
+### Grafana : vue d'ensemble
+>>>>>>> 2eba401 (Ajout des captures et des exports Grafana)
 
+Alertes Suricata par sévérité, total des alertes, alertes Wazuh de niveau 7 ou plus et activité dans le temps. Le premier indicateur Wazuh (195) était gonflé par les installations de paquets (règles dpkg 2902 et 2904). Après exclusion, il tombe à 40 et reflète les vrais événements de sécurité.
+
+![Vue d'ensemble avant correction](docs/captures/01-grafana-vue-ensemble-avant.png)
+![Vue d'ensemble après correction](docs/captures/02-grafana-vue-ensemble-apres.png)
+
+### Grafana : tableau NIDS
+
+![Tableau NIDS](docs/captures/03-grafana-nids.png)
+
+### Splunk
+
+[Décris ici la capture 04, par exemple : recherches enregistrées ou alertes déclenchées.]
+
+![[Légende 04]](docs/captures/04-splunk-recherches.png)
+
+### Scénarios d'attaque
+
+[Décris ici les captures 05 à 07, par exemple : scan Nmap, force brute Hydra, injection SQL.]
+
+![[Légende 05]](docs/captures/05-xxx.png)
+![[Légende 06]](docs/captures/06-xxx.png)
+![[Légende 07]](docs/captures/07-xxx.png)
 
 
 \## Contexte
